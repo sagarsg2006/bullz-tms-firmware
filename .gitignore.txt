@@ -1,6 +1,0 @@
-.pio/
-.vscode/
-*.elf
-*.bin
-*.hex
-*.lst
