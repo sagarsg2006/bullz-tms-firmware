@@ -65,10 +65,11 @@
 /* ============================================================================
  * 4. Clock, ADC & Timing Parameters
  * ============================================================================ */
-#define TMS_SYSCLK_HZ 72000000UL /* 72 MHz SYSCLK / PCLK2 */
-#define TMS_ADCCLK_HZ 12000000UL /* PCLK2 / 6 = 12 MHz (<= 14 MHz max) */
-#define TMS_ADC_MAX_COUNTS 4095U /* 12-bit right-aligned */
-#define TMS_MUX_SETTLE_US 100U   /* Settling delay after switching S0/S1 */
+#define TMS_SYSCLK_HZ 72000000UL  /* 72 MHz SYSCLK / PCLK2 */
+#define TMS_ADCCLK_HZ 12000000UL  /* PCLK2 / 6 = 12 MHz (<= 14 MHz max) */
+#define TMS_ADC_MAX_COUNTS 4095U  /* 12-bit right-aligned */
+#define TMS_MUX_SETTLE_US 100U    /* Settling delay after switching S0/S1 */
+#define TMS_ADC_SAMPLES_PER_CH 8U /* 8x oversampling per channel (~45 us/ch, ~2.6 ms/48 NTCs) */
 
 #define TMS_SCAN_PERIOD_MS 50U /* 20 Hz full 48-NTC scan -> 19 ticks = 950 ms, 4 ticks = 200 ms */
 

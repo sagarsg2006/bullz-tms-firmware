@@ -105,20 +105,27 @@ bool ADC_Init(void)
 
 bool ADC_ReadChannel(uint8_t channel, uint16_t *out_val)
 {
-    uint32_t timeout = ADC_TIMEOUT_LOOPS;
+    uint32_t sum = 0U;
 
-    ADC1->RSQR3 = (uint32_t)(channel & 0x1FU); /* Select channel in SQ1 */
-    ADC1->STATR = 0U;                          /* Clear stale EOC/STRT flags */
-    ADC1->CTLR2 |= (1U << 22);                 /* SWSTART = 1 */
+    ADC1->RSQR3 = (uint32_t)(channel & 0x1FU); /* Select channel in SQ1 once */
 
-    while (!(ADC1->STATR & (1U << 1))) /* Wait for EOC (bit 1) */
+    for (uint8_t s = 0U; s < TMS_ADC_SAMPLES_PER_CH; s++)
     {
-        if (--timeout == 0U)
-            return false;
+        uint32_t timeout = ADC_TIMEOUT_LOOPS;
+        ADC1->STATR = 0U;          /* Clear stale EOC/STRT flags */
+        ADC1->CTLR2 |= (1U << 22); /* SWSTART = 1 */
+
+        while (!(ADC1->STATR & (1U << 1))) /* Wait for EOC */
+        {
+            if (--timeout == 0U)
+            {
+                return false;
+            };
+        }
+        sum += (uint32_t)(ADC1->RDATAR & 0x0FFFU);
     }
 
-    /* Reading RDATAR automatically clears EOC */
-    *out_val = (uint16_t)(ADC1->RDATAR & 0x0FFFU);
+    *out_val = (uint16_t)((sum + (TMS_ADC_SAMPLES_PER_CH / 2U)) / TMS_ADC_SAMPLES_PER_CH);
     return true;
 }
 

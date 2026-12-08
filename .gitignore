@@ -3,3 +3,11 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Altium Designer generated/backup files
+History/
+__Previews/
+Project Outputs for */
+Project Logs for */
+*.PrjPcbStructure
+~Lock.*
