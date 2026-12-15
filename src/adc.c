@@ -33,6 +33,15 @@ static void ADC_ConfigPinAnalog(uint8_t ch)
     }
 }
 
+/**
+ * @brief Sets the ADC sample time for a specific channel.
+ *
+ * @param ch        ADC channel number (0-17).
+ * @param smp_code  Sample time selection code (3 bits   101 for 55.5 cycles).
+ *
+ * This function configures the sample time for the specified ADC channel
+ * by updating the appropriate SAMPTR1 or SAMPTR2 register.
+ */
 static void ADC_SetSampleTime(uint8_t ch, uint8_t smp_code)
 {
     uint32_t code = (uint32_t)(smp_code & 0x7U);
