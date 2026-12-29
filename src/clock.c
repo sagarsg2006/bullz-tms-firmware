@@ -59,7 +59,8 @@ bool Clock_Init(void)
     RCC->CFGR0 &= ~((0xFU << 4) | (0x7U << 8) | (0x7U << 11) | (0x3U << 14));
     RCC->CFGR0 |= ((0x4U << 8) | (0x2U << 14));
 
-    /* 5. Configure PLL: source = HSE / 4 (PLLXTPRE=0 on RBT6 -> 8 MHz), multiplier = x9 -> 72 MHz */
+    /* 5. Configure PLL: source = HSE / 4 *(PLLXTPRE=0 on RBT6 -> 8 MHz), multiplier = x9 -> 72 MHz */
+
     RCC->CFGR0 &= ~((1U << 17) | (1U << 16) | (0xFU << 18));
     RCC->CFGR0 |= ((1U << 16) | (0x7U << 18)); /* PLLSRC = 1 (HSE), PLLMUL = 0111 (x9) */
 
