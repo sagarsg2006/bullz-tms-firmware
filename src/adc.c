@@ -44,14 +44,14 @@ static void ADC_ConfigPinAnalog(uint8_t ch)
  */
 static void ADC_SetSampleTime(uint8_t ch, uint8_t smp_code)
 {
-    uint32_t code = (uint32_t)(smp_code & 0x7U);
-    if (ch <= 9U)
+    uint32_t code = (uint32_t)(smp_code & 0x7U); /// 7 bcz 111 lets us write lower 3 bits only
+    if (ch <= 9U)                                /// samptr2 is for 0 to 9th channel to write sample time code
     {
         uint32_t shift = (uint32_t)ch * 3U;
         ADC1->SAMPTR2 &= ~(0x7U << shift);
         ADC1->SAMPTR2 |= (code << shift);
     }
-    else if (ch <= 17U)
+    else if (ch <= 17U) /// samptr1 is for 10 to 17th channel
     {
         uint32_t shift = (uint32_t)(ch - 10U) * 3U;
         ADC1->SAMPTR1 &= ~(0x7U << shift);
