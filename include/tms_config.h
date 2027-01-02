@@ -31,13 +31,14 @@
 #define TMS_ADC_CH_SEG5_OUT2 11U /* PC1 */
 
 /* Segment-board schematic mapping (NMUX1309APWJ, 0-based NTC index 0..7 = NTC_1..NTC_8):
- *   addr 0 (S1=0,S0=0): 2Y0 -> NTC_4 (3), 1Y0 -> NTC_6 (5)
- *   addr 1 (S1=0,S0=1): 2Y1 -> NTC_1 (0), 1Y1 -> NTC_7 (6)
- *   addr 2 (S1=1,S0=0): 2Y2 -> NTC_3 (2), 1Y2 -> NTC_8 (7)
- *   addr 3 (S1=1,S0=1): 2Y3 -> NTC_2 (1), 1Y3 -> NTC_5 (4)
+ *   OUT_1 = 1Z (NTC_1..NTC_4), OUT_2 = 2Z (NTC_5..NTC_8)
+ *   addr 0 (S1=0,S0=0): 1Y0 -> NTC_1 (0), 2Y0 -> NTC_5 (4)
+ *   addr 1 (S1=0,S0=1): 1Y1 -> NTC_2 (1), 2Y1 -> NTC_6 (5)
+ *   addr 2 (S1=1,S0=0): 1Y2 -> NTC_3 (2), 2Y2 -> NTC_7 (6)
+ *   addr 3 (S1=1,S0=1): 1Y3 -> NTC_4 (3), 2Y3 -> NTC_8 (7)
  */
-#define TMS_MUX_OUT1_MAP {3U, 0U, 2U, 1U}
-#define TMS_MUX_OUT2_MAP {5U, 6U, 7U, 4U}
+#define TMS_MUX_OUT1_MAP {0U, 1U, 2U, 3U}
+#define TMS_MUX_OUT2_MAP {4U, 5U, 6U, 7U}
 
 /* ============================================================================
  * 3. GPIO Pin Assignment (avoids SWD PA13/14, USART1 PA9/10, CAN1 PB8/9, BOOT1 PB2)
